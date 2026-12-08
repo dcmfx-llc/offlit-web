@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFFLIT · How to read it</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Identidad: terminal de grafito y marfil; un solo acento de latón envejecido. Las bandas de color
+   del indicador (techo, suelo, imán, liquidez) son la única otra fuente de color.                    */
+:root{
+  --bg:#0c0e13; --bg2:#10131a; --panel:#151922; --panel2:#1a1f2a; --line:#262c39; --line2:#323a4b;
+  --fg:#ebe7df; --fg2:#c9c4b8; --muted:#8e8c88; --dim:#5f5f66;
+  --brass:#c8aa6e; --brass2:#e2c88f;
+  --techo:#c96a66; --suelo:#5e9f84; --iman:#8f88cf; --liq:#cfa052; --prot:#5f9bc9; --libre:#8a8f99;
+  --display:"Spectral", "Iowan Old Style", Georgia, serif;
+  --body:"Figtree", "Helvetica Neue", Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#f4f2ed; --bg2:#ece9e2; --panel:#ffffff; --panel2:#f7f5f0; --line:#dcd7cc; --line2:#c9c3b6;
+  --fg:#15171c; --fg2:#2d3038; --muted:#5e6069; --dim:#8a8b92; --brass:#8e6f2d; --brass2:#6f561f; color-scheme:light } }
+:root[data-theme="light"]{
+  --bg:#f4f2ed; --bg2:#ece9e2; --panel:#ffffff; --panel2:#f7f5f0; --line:#dcd7cc; --line2:#c9c3b6;
+  --fg:#15171c; --fg2:#2d3038; --muted:#5e6069; --dim:#8a8b92; --brass:#8e6f2d; --brass2:#6f561f; color-scheme:light }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.005em}
+h1{font-size:clamp(2.6rem,6.4vw,5rem)}
+h2{font-size:clamp(1.9rem,3.8vw,3rem)}
+h3{font-size:1.35rem;line-height:1.3}
+h1 i,h2 i{font-style:italic;font-weight:300;color:var(--brass2)}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.prose{max-width:64ch}
+section{padding-block:clamp(64px,10vw,128px)}
+.rule{border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--brass)}
+.stack{display:grid;gap:24px}
+.lead{font-size:1.22rem;color:var(--fg2);font-weight:400}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:600;padding:16px 26px;border-radius:3px;font-size:1rem;border:0;cursor:pointer;letter-spacing:.01em}
+.btn:hover{background:var(--brass2)}
+.btn.line{background:transparent;color:var(--fg);border:1px solid var(--line2)}
+.btn.line:hover{background:var(--panel2)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:26px;height:26px;position:relative}
+.mark::before,.mark::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--brass)}
+.mark::before{top:7px}.mark::after{top:17px;opacity:.45}
+.brand span{font-family:var(--mono);font-weight:500;letter-spacing:.32em;font-size:.95rem;color:var(--fg)}
+.nav .btn{padding:10px 18px;font-size:.9rem}
+.navlinks{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
+.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--fg)}
+@media (max-width:760px){.navlinks{display:none}}
+
+
+/* hero limpio */
+.hero{padding-block:clamp(88px,13vw,180px) clamp(64px,9vw,110px)}
+.hero h1{max-width:14ch}
+/* historia con scroll */
+.story{position:relative;height:620vh;padding:0;border-top:1px solid var(--line)}
+.sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);height:calc(100vh - 64px - env(safe-area-inset-top,0px));display:flex;align-items:center}
+.scene-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;width:100%}
+.scene .frame{box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.captions{position:relative;min-height:260px}
+.cap{position:absolute;inset:0;display:grid;gap:12px;align-content:center;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.cap.on{opacity:1;transform:none}
+.cap h3{font-size:clamp(1.6rem,2.6vw,2.3rem)}
+.cap p:last-child{color:var(--muted)}
+.hidden{visibility:hidden}
+@media (max-width:900px){
+  .story{height:auto}
+  .sticky{position:static;height:auto;display:block;padding-block:56px}
+  .scene-grid{grid-template-columns:1fr}
+  .captions{min-height:0;display:grid;gap:28px}
+  .cap{position:static;opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .story{height:auto}.sticky{position:static;height:auto;padding-block:56px}
+  .captions{min-height:0;display:grid;gap:28px}.cap{position:static;opacity:1;transform:none}
+}
+
+/* hero (antiguo) */
+.hero{position:relative;padding-block:clamp(72px,11vw,150px) clamp(56px,8vw,96px);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.fine{font-size:.88rem;color:var(--dim)}
+.hero-side{display:grid;gap:14px}
+.ticker{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.ticker div{background:var(--panel);padding:12px 10px;font-family:var(--mono);font-size:.74rem;color:var(--muted);display:grid;gap:4px}
+.ticker div b{color:var(--fg);font-weight:500;font-size:.9rem}
+.ticker div .up{color:var(--suelo)}.ticker div .dn{color:var(--techo)}
+
+/* chart frame */
+.frame{background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.frame .top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.74rem;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.frame .top b{color:var(--fg);font-weight:500}
+.frame canvas{display:block;width:100%;height:auto}
+.chip{display:inline-block;padding:2px 8px;border-radius:2px;font-size:.7rem;font-family:var(--mono);background:var(--suelo);color:#0c0e13}
+
+/* layers */
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.layers{grid-template-columns:1fr}}
+.layer-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.layer{display:grid;grid-template-columns:72px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.layer .n{font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--dim);font-weight:300}
+.layer.hot .n{color:var(--brass)}
+.layer h3 span{display:block;font-family:var(--body);font-size:.95rem;color:var(--muted);margin-top:4px}
+.layer p{color:var(--fg2);margin-top:10px;font-size:1rem}
+.layer.hot p{color:var(--fg)}
+.diagram svg{width:100%;height:auto;display:block}
+
+/* cost ledger */
+.ledger{display:grid;gap:0;border-top:1px solid var(--line);max-width:760px}
+.row{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.row .t{font-weight:500;color:var(--fg)}
+.row .t small{display:block;color:var(--muted);font-weight:400;font-size:.93rem;margin-top:3px}
+.row .c{font-family:var(--mono);font-size:.85rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.row.sum{border-bottom:0;padding-top:22px}
+.row.sum .t,.row.sum .c{color:var(--brass);font-family:var(--mono);font-weight:500}
+
+/* zones */
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:980px){.zones{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.zones{grid-template-columns:1fr}}
+.zone{background:var(--panel);padding:26px 22px;display:grid;gap:12px;align-content:start;position:relative}
+.zone::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.zone .name{font-family:var(--mono);font-size:.78rem;letter-spacing:.2em;color:var(--c)}
+.zone h3{font-size:1.2rem}
+.zone p{font-size:.95rem;color:var(--muted)}
+.zone p b{color:var(--fg2);font-weight:600}
+
+/* modules */
+.mods{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+@media (max-width:980px){.mods{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.mods{grid-template-columns:1fr}}
+.mod{display:grid;gap:10px;padding-top:18px;border-top:1px solid var(--line2)}
+.mod .k{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.mod p{color:var(--muted);font-size:.97rem}
+
+/* inputs */
+.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:980px){.inputs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.inputs{grid-template-columns:1fr}}
+.inp{background:var(--panel);padding:26px 22px;display:grid;gap:10px;align-content:start}
+.inp .k{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.inp p{color:var(--muted);font-size:.96rem}
+.inp p b{color:var(--fg2);font-weight:600}
+.sealed{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:20px 22px;border:1px solid var(--line2);background:var(--panel2);max-width:760px;color:var(--fg2);font-size:.97rem}
+.sealed svg{width:28px;height:28px}
+
+/* statement */
+.statement{font-family:var(--display);font-weight:300;font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.3;max-width:34ch}
+.statement i{color:var(--brass2)}
+
+/* for whom */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.list li{padding-left:28px;position:relative;color:var(--fg2)}
+.list li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:1px;background:var(--suelo)}
+.list.no li::before{background:var(--techo)}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);max-width:800px}
+@media (max-width:640px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--panel);padding:30px 28px;display:grid;gap:18px;align-content:start}
+.plan.best{background:var(--panel2)}
+.plan .tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.price{font-family:var(--display);font-size:3rem;line-height:1;font-weight:300}
+.price small{font-family:var(--body);font-size:1rem;color:var(--muted)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;color:var(--muted);font-size:.95rem}
+.plan ul li{padding-left:18px;position:relative}
+.plan ul li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--dim)}
+.plans.three{grid-template-columns:repeat(3,1fr);max-width:none}
+.plans.packs{max-width:none}
+@media (max-width:900px){.plans.three{grid-template-columns:1fr}}
+.plan h3{font-size:1.5rem}
+.plan .desc{color:var(--fg2);font-size:.97rem;margin:0}
+.plan .price{font-size:2.5rem}
+.plan .save{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--suelo);margin:0}
+.plan .btn{justify-self:start}
+.plan .save:empty{display:none}
+.btn[aria-disabled="true"]{opacity:.55;cursor:default;pointer-events:none}
+.bill{display:inline-flex;border:1px solid var(--line2);border-radius:3px;padding:3px;gap:3px;justify-self:start;flex-wrap:wrap}
+.bill button,.pick button{font:inherit;font-size:.92rem;font-weight:500;color:var(--muted);background:transparent;border:0;border-radius:2px;padding:9px 16px;cursor:pointer}
+.bill button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.bill button small{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;margin-left:6px;opacity:.8}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:1px solid var(--line2);padding:8px 12px;font-size:.88rem}
+.pick button[aria-pressed="true"]{border-color:var(--brass);color:var(--fg)}
+.mailgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px;align-items:start}
+@media (max-width:900px){.mailgrid{grid-template-columns:1fr;gap:28px}}
+.mailshot{margin:0}
+.mailshot img{display:block;width:100%;height:auto;border:1px solid var(--line2);border-radius:4px}
+.mailshot figcaption{font-size:.84rem;color:var(--dim);margin-top:10px}
+.steps{display:grid;gap:18px;margin:0;padding:0;list-style:none;counter-reset:st}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:6px 12px;counter-increment:st}
+.steps li::before{content:counter(st,decimal-leading-zero);font-family:var(--mono);font-size:.78rem;color:var(--brass);padding-top:.35em}
+.steps b{display:block;font-family:var(--display);font-weight:400;font-size:1.22rem;line-height:1.2}
+.steps span{grid-column:2;color:var(--muted);font-size:.97rem}
+.secs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 28px}
+@media (max-width:640px){.secs{grid-template-columns:1fr}}
+.sec .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.sec p{margin:4px 0 0;font-family:var(--mono);font-size:.8rem;line-height:1.7;color:var(--muted)}
+.subhead{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:14px 0 0}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:var(--display);font-size:1.25rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brass);font-family:var(--mono)}
+details[open] summary::after{content:"−"}
+details p{margin-top:10px;color:var(--muted);max-width:64ch}
+
+footer{padding-block:48px;border-top:1px solid var(--line);color:var(--dim);font-size:.86rem}
+footer .brand span{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.btn{transition:background .18s}}
+
+/* ── 2026-11 · lavado de cara: una sola familia sin serifa, más aire, tarjetas redondeadas, menos adornos ── */
+:root{--display:"Bricolage Grotesque","Figtree","Helvetica Neue",Arial,sans-serif;--r:16px}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.028em;line-height:1.04}
+h1{font-size:clamp(2.7rem,7.4vw,5.4rem);max-width:13ch}
+h2{font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.08}
+h3{font-size:1.28rem;letter-spacing:-.015em;line-height:1.2}
+h1 i,h2 i,.statement i{font-style:normal;font-weight:inherit;color:inherit}
+.wrap{max-width:1080px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(56px,8vw,112px)}
+.rule{border-top:0}
+.eyebrow{display:none}
+.stack{gap:28px}
+.lead{font-size:1.2rem;line-height:1.6}
+.btn{border-radius:999px;padding:15px 28px}
+header{border-bottom:0}
+.brand span{font-family:var(--body);font-weight:700;letter-spacing:.2em}
+.nav .btn{padding:10px 20px}
+.kicker,.mod .k,.inp .k,.plan .tag,.subhead,.sec .k{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:.92rem;font-weight:600}
+.kicker{color:var(--brass)}
+.subhead{color:var(--muted);margin:10px 0 -8px}
+.frame{border-radius:var(--r)}
+.frame .top{font-family:var(--body);font-size:.84rem}
+.zones,.inputs,.plans,.plans.three{background:none;border:0;gap:14px}
+.zone,.inp,.plan{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.zone .name{font-family:var(--body);font-weight:700;letter-spacing:.06em;font-size:.8rem}
+.mods{gap:28px}
+.mod{border-top:0;padding-top:0}
+.layer .n,.statement,.price{font-family:var(--display)}
+.layer .n{font-weight:600}
+.statement{font-weight:500;letter-spacing:-.02em;line-height:1.22;max-width:30ch}
+.plan{padding:28px 26px}
+.plan.best{border-color:var(--brass)}
+.price{font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.plan .price{font-size:2.6rem}
+.price small{font-weight:400;letter-spacing:0}
+.plan .save{font-family:var(--body);letter-spacing:0;font-size:.9rem;font-weight:500}
+.bill,.bill button,.pick button{border-radius:999px}
+.bill{padding:4px}
+.bill button small{font-family:var(--body);letter-spacing:0;font-size:.8rem;font-weight:400}
+.mailshot img{border-radius:var(--r)}
+.steps li{grid-template-columns:1fr;gap:4px}
+.steps li::before{content:none}
+.steps span{grid-column:auto}
+.sec p{font-family:var(--body);font-size:.9rem;line-height:1.6}
+.sealed{border-radius:var(--r)}
+.row .c{font-family:var(--body)}
+section.fold{padding-block:7px}
+details.more{border:1px solid var(--line);border-radius:var(--r);padding:0 26px;background:var(--bg2)}
+details.more:last-of-type{border-bottom:1px solid var(--line)}
+details.more summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.015em;line-height:1.2}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";font-weight:400;font-size:1.6rem;color:var(--brass);flex:none}
+details.more[open] summary::after{content:"–"}
+.more-body{padding:6px 0 30px}
+details.more p{margin-top:0}
+footer{border-top:0}
+@media (max-width:640px){
+  .plan{padding:24px 20px}details.more{padding:0 18px}h1{font-size:clamp(2.5rem,12vw,3.4rem)}
+  .row{grid-template-columns:1fr;gap:6px}.row .c{white-space:normal}
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font-family:var(--mono);font-size:.8rem;padding:6px 10px;border:1px solid var(--line2);border-radius:3px;background:var(--panel)}
+.chips small{color:var(--muted);font-family:var(--sans,inherit);margin-left:4px}
+.sector{padding:16px 0;border-top:1px solid var(--line)}
+.cubre{display:grid;gap:36px}
+.cubre details summary{cursor:pointer;font-weight:600;padding:14px 0}
+</style>
+<style>
+.hero{padding-top:56px}
+.badge{display:inline-block;font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);border:1px solid var(--line2);padding:6px 12px;border-radius:999px}
+.steps{display:grid;gap:14px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px 18px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:16px;font-family:var(--mono);color:var(--brass);font-size:1.1rem}
+.get{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.get div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.get h3{font-size:1.25rem;margin-bottom:8px}
+.shot{width:100%;max-width:720px;border-radius:8px;border:1px solid var(--line);display:block}
+.final{text-align:center;align-items:center}
+</style>
+<header><div class="wrap nav">
+  <a class="brand" href="/try/" aria-label="OFFLIT"><span class="mark" aria-hidden="true"></span><span>OFFLIT</span></a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap stack" style="gap:24px">
+  <span class="badge">User guide</span>
+  <h1>How to read <i>OFFLIT.</i></h1>
+  <p class="lead prose">Ten minutes. First how to activate it, then what every colour on your chart means, and finally how to use it in a real session.</p>
+</div></section>
+<section class="rule"><div class="wrap stack"><div class="eyebrow">00 · Why it exists</div><h2 class="prose">What the chart <i>doesn't light up.</i></h2><p class="prose">OFF · LIT: what stays out of the light. A chart shows the trades that went through the visible market. It doesn't show the blocks that funds trade privately, where they've hedged with options, or which way the big money leaned in the last session. That information exists, it's published every day, and it costs hundreds of dollars a month in professional terminals, plus knowing how to read it.</p><p class="prose">OFFLIT reads it for you every night and turns it into six colours on your chart. Not lines drawn by eye: prices where real money is committed.</p></div></section>
+<section class="rule"><div class="wrap stack"><div class="eyebrow">01 · Activate</div><h2 class="prose">On TradingView, in two minutes.</h2><ol class="steps"><li>Open a chart and click <b>Indicators</b>, in the top bar.</li><li>Go to <b>Invite-only scripts</b> in the left menu. You'll find <b>OFFLIT · Intradía</b> (intraday), <b>OFFLIT · Swing</b> and <b>OFFLIT · Acciones</b> (stocks). Add them.</li><li>Open a covered market. Any TradingView broker works: OFFLIT recognises the symbol by name and adjusts the zones to your chart's exact price. US500 · SPX500, USTECH · NAS100, US30, GER40 · DAX40, XAUUSD · GOLD, XAGUSD · SILVER, USOIL · WTI, UKOIL · BRENT, BTCUSD, COPPER. Futures ES, NQ, YM, GC, SI and CL work too.</li><li>Pick the timeframe. Intraday: 1 minute to 1 hour. Swing and Stocks: 4 hours and daily. If the panel says "change timeframe", that's all it means.</li></ol></div></section>
+<section class="rule"><div class="wrap stack"><div class="eyebrow">02 · What you see</div><h2 class="prose">Bands, labels and a panel.</h2><p class="prose">Each zone is a coloured horizontal band. Deliberately not a thin line: the market reacts in a range, not at an exact price. To the right of each band, a label with what it is, its central price and its strength from 1 to 5. Top right, the panel: the market, the bias of the day and the date of the zones. If the date isn't the last closed session, reload the chart.</p></div></section>
+<section class="rule"><div class="wrap stack"><div class="eyebrow">03 · The zones</div><h2 class="prose">Six zones, six colours.</h2><div class="get"><div><h3><span style="color:var(--techo)">Ceiling</span></h3><p class="muted" style="margin:0">A level above price with heavy positioning that slows rallies. In Intraday it comes from large blocks traded off-screen; in Swing, from the price with the most open calls. <b>Read:</b> price tends to stall, hesitate or turn there. If it breaks through with force and holds above, it stops being a ceiling.</p></div><div><h3><span style="color:var(--suelo)">Floor</span></h3><p class="muted" style="margin:0">The opposite: a level below where positioning supports price. In Swing it usually matches where the most puts are open, i.e. where big players have hedged. <b>Read:</b> a natural place to bounce or stop a drop. Losing it decisively usually speeds up the move.</p></div><div><h3><span style="color:var(--iman)">Magnet</span></h3><p class="muted" style="margin:0">The level with the most hidden volume near current price. The reference of the day: price keeps coming back to it, pivots on it and picks a direction from it. <b>Read:</b> above the magnet the bias is bullish, below it bearish. Returns to the magnet are the most repeated move of the session.</p></div><div><h3><span style="color:var(--prot)">Protection</span></h3><p class="muted" style="margin:0">Swing only. The price with the largest concentration of puts: where institutional portfolios bought their hedges. Not just another floor; the one that weighs the most. <b>Read:</b> while price is above, drops tend to slow there. Lose it decisively and those hedges kick in: the drop accelerates.</p></div><div><h3><span style="color:var(--liq)">Liquidity</span></h3><p class="muted" style="margin:0">A cluster of total volume, visible and hidden, that is neither ceiling nor floor. Prices where many traders have left orders and stops. <b>Read:</b> price speeds up or stops dead when it touches them. Useful as partial targets, and to avoid placing your stop exactly where everyone else does.</p></div><div><h3><span style="color:var(--libre)">Open space</span></h3><p class="muted" style="margin:0">A stretch between two zones with nothing in front of price: no blocks, no positioning to slow it. Drawn as a wide, faint band. <b>Read:</b> it's the road, not the destination. If price enters it, the logical target is the zone closing it on the other side.</p></div></div><p class="prose"><b>Strength 1–5:</b> how much volume or how many contracts sit behind a level, compared with the other levels on that market. Use the "Minimum strength" setting to hide weak ones. <b>Bias of the day:</b> buyer, seller or neutral, from how much money went into calls versus puts in the last session. It's not an entry signal.</p></div></section>
+<section class="rule"><div class="wrap stack"><div class="eyebrow">04 · The three indicators</div><h2 class="prose">Each answers a different question.</h2><div class="get"><div><h3>OFFLIT · Swing · 4h–daily</h3><p class="muted" style="margin:0"><b>What ground am I on?</b> Options open interest weeks and months out: where the most calls (ceilings) and puts (floors) are open. On US500 and USTECH it adds the index levels: <b>call wall</b> (heaviest ceiling), <b>put wall</b> (heaviest floor), <b>gamma flip</b> (above it markets are calmer; below it, moves get sharper) and <b>volatility trigger</b>.</p></div><div><h3>OFFLIT · Acciones (stocks) · 4h–daily</h3><p class="muted" style="margin:0"><b>Where is the money going?</b> Options walls on 120+ US stocks and sector ETFs, plus which sectors are receiving money and which are losing it. The box tells you if money is flowing IN or OUT of the stock you have open, and its sector, plus upcoming earnings.</p></div><div><h3>OFFLIT · Intradía (intraday) · 1m–1h</h3><p class="muted" style="margin:0"><b>At what price do I act today?</b> Dark pool blocks from the last session: the prices the market defends or revisits today. They expire fast; tomorrow there will be new ones. A liquidity zone price didn't reach stays for the next day.</p></div></div></div></section>
+<section class="rule"><div class="wrap stack"><div class="eyebrow">05 · When they line up</div><h2 class="prose">Zones that weigh double.</h2><div class="get"><div><h3>Intraday ceiling + Swing call wall</h3><p class="muted" style="margin:0">Two different sources mark the same price. The level where buying a breakout without confirmation makes the least sense.</p></div><div><h3>Intraday floor + Swing protection</h3><p class="muted" style="margin:0">The day's floor matches where portfolios are hedged. If it holds, often a good bounce point; if it breaks, the drop accelerates.</p></div><div><h3>Defensive rotation + price below gamma flip</h3><p class="muted" style="margin:0">Money is leaving risk and the market is in sharp-move territory. Size down and don't catch floors early.</p></div><div><h3>Risk-on rotation + price above the magnet</h3><p class="muted" style="margin:0">Money flows into growth sectors and the index holds above the day's reference. Pullbacks to the magnet are where to look for continuation.</p></div></div></div></section>
+<section class="rule"><div class="wrap stack"><div class="eyebrow">06 · Daily routine</div><h2 class="prose">Ten minutes a day.</h2><ol class="steps"><li><b>Read your morning email.</b> It brings the bias for each market.</li><li><b>Update the indicators.</b> Intraday and Swing: click the purple update icon next to the name and choose <b>Update to latest version</b>. Stocks: remove it and add it again (TradingView doesn't load the new version by itself).</li><li><b>Swing on daily, Intraday on 15 minutes.</b> Note the Swing walls and look for Intraday zones close to them.</li><li><b>Decide with your context.</b> OFFLIT gives you the map. Your macro, geopolitical and technical read confirms the decision.</li></ol></div></section>
+<section class="rule"><div class="wrap stack"><div class="eyebrow">07 · What they are and aren't</div><h2 class="prose">Not drawn support and resistance.</h2><p class="prose">An OFFLIT zone is real positioning, not a line over a previous high, a round number or a moving average. But positioning is not a prediction: a strength-5 ceiling can blow apart on an inflation print, a Fed decision or geopolitical news. Never trade a zone on its own. OFFLIT is the layer you were missing, not a replacement for the others.</p></div></section>
+
+</main>
+<footer><div class="wrap stack" style="gap:12px">
+  <a class="brand" href="/try/" aria-label="OFFLIT"><span class="mark" aria-hidden="true"></span><span>OFFLIT</span></a>
+  <p>A product of DCM FX, LLC · Albuquerque, NM, USA</p>
+  <p>OFFLIT is a context tool. Zones show real market positioning; they are not buy or sell signals or investment advice. Always confirm them with your own context and decide the risk of every trade yourself.</p>
+  <p><a href="/cuenta/">Manage subscription</a> · <a href="/legal/">Terms &amp; privacy</a></p>
+</div></footer>
+</html>
